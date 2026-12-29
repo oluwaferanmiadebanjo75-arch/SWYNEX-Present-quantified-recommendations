@@ -1,0 +1,4 @@
+rank,action,assumption,extra_net_sales,extra_gross_profit,new_gross_margin,gross_profit_uplift
+1,Cut returns by one third in Accessories and Electronics (the two highest return rates),Recovered orders sell at the same price and cost as the returned ones,12513.33,4996.37,0.3508,0.0204
+2,Negotiate 2% lower unit costs for South and West (the two lowest-margin regions),Prices and volume unchanged; applies to non-returned sales,0.00,4448.77,0.3563,0.0182
+3,Raise prices 1% on Accessories and Office (the two lowest-margin categories),"Volume unchanged; cost unchanged. If volume fell 2%, the gain would be 978",3281.50,3281.50,0.3530,0.0134

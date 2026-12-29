@@ -1,0 +1,25 @@
+T01 [PASS] Normal input
+  expected: Ranking and extra gross profit equal an independent pandas calculation: returns 4,996.37; cost 4,448.77; price 3,281.50
+  observed: returns 4,996.37; cost 4,448.77; price 3,281.50; ranks ['1', '2', '3']; exit 0
+
+T02 [PASS] Missing or empty input
+  expected: Missing file, zero-byte file and header-only file each stop with a clear error and write no recommendations
+  observed: Missing: exit 1, 'ERROR: input not found: /mnt/user-data/outputs/SWYNEX-Present-quantified-recommendations/does-not-exist.csv'; zero-byte: exit 1, 'ERROR: no valid rows in the input'; header-only: exit 1, 'ERROR: no valid rows in the input', output written=False
+
+T03 [PASS] Constraint violation
+  expected: 4 invalid rows (quantity -1, returned flag 2, blank category, non-numeric price) are ignored, so the results equal those of the clean hand-calculated file
+  observed: Results identical to the clean file: True; top action 'Cut returns by one third in Alpha and Gamma (the two highest return rates)'
+
+T04 [PASS] Hand-calculated example
+  expected: Baseline 4,000 net sales, 1,500 profit (37.5%). Returns +400.00 (margin 38.00%), costs +40.00 (38.50%), price +30.00 (37.97%, because net sales also rise to 4,030); volume-loss note shows 9
+  observed: returns +400.00 (38.00%); cost +40.00 (38.50%); price +30.00 (37.97%); price note: 'Volume unchanged; cost unchanged. If volume fell 2%, the gain would be 9'
+
+T05 [PASS] Reconciliation to Task 2
+  expected: Baseline equals Task 2: net sales 699,180.00, gross profit 244,662.88, margin 35.0%, return rate 8.1%; the three gains add to 12,726.64
+  observed: Baseline net sales 699,180.00, gross profit 244,662.88, margin 35.0%, return rate 8.1%; gains add to 12,726.64
+
+T06 [PASS] Memo and presentation match the analysis
+  expected: Every impact and margin in recommendations.csv (+4,996, +4,449, +3,282, 35.08%, 35.63%, 35.30%) appears in decision-memo.pdf and presentation.pdf
+  observed: Missing from memo: none; missing from presentation: none
+
+SUMMARY: 6/6 passed 
